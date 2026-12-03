@@ -9,9 +9,12 @@ set colorcolumn=80,73
 
 filetype indent on
 
+" Requires vim-gtk3 (apt install vim-gtk3)
 " LSP plugin: https://github.com/yegappan/lsp
 " LSP server: https://github.com/python-lsp/python-lsp-server (apt install
 " python3-pylsp)
+:set clipboard+=unnamedplus
+
 packadd lsp
 call LspAddServer([#{name: 'pylsp',
                  \   filetype: 'python',
