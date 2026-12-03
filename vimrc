@@ -9,6 +9,9 @@ set colorcolumn=80,73
 
 filetype indent on
 
+" LSP plugin: https://github.com/yegappan/lsp
+" LSP server: https://github.com/python-lsp/python-lsp-server (apt install
+" python3-pylsp)
 packadd lsp
 call LspAddServer([#{name: 'pylsp',
                  \   filetype: 'python',
@@ -17,10 +20,12 @@ call LspAddServer([#{name: 'pylsp',
                  \ }])
 inoremap <C-S> <C-O>:call LspShowSignature()<CR>
 
+" https://black.readthedocs.io/en/stable/integrations/editors.html#vim-8-native-plugin-management
 nnoremap <F2> :Black<CR>
 let g:black_linelength = 79
 let g:black_skip_string_normalization = 1
 
+" (apt install python3-mypy)
 " Run mypy on the currently open file.
 nnoremap <F3> :!clear;python3 -m mypy %<CR>
 
