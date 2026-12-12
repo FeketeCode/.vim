@@ -15,13 +15,21 @@ filetype indent on
 " python3-pylsp)
 :set clipboard+=unnamedplus
 
+" C#: https://github.com/razzmatazz/csharp-language-server
 packadd lsp
 call LspAddServer([#{name: 'pylsp',
                  \   filetype: 'python',
                  \   path: '/usr/bin/pylsp',
-                 \   args: []
-                 \ }])
-inoremap <C-S> <C-O>:call LspShowSignature()<CR>
+                 \   args: []},
+                 \ #{name: 'csharp_ls',
+                 \   filetype: 'cs',
+                 \   path: expand('~/.dotnet/tools/csharp-ls'),
+                 \   args: []}
+                 \ ])
+inoremap <leader>s <C-O>:call LspShowSignature()<CR>
+nnoremap <leader>d :LspGotoDefinition<CR>
+nnoremap <leader>h :LspHover<CR>
+nnoremap <leader>r :LspShowReferences<CR>
 
 " https://black.readthedocs.io/en/stable/integrations/editors.html#vim-8-native-plugin-management
 nnoremap <F2> :Black<CR>
