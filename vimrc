@@ -8,6 +8,7 @@ set expandtab
 set colorcolumn=80,73
 
 filetype indent on
+filetype plugin on
 
 " Requires vim-gtk3 (apt install vim-gtk3)
 " LSP plugin: https://github.com/yegappan/lsp
@@ -31,17 +32,19 @@ nnoremap <leader>d :LspGotoDefinition<CR>
 nnoremap <leader>h :LspHover<CR>
 nnoremap <leader>r :LspShowReferences<CR>
 
-" https://black.readthedocs.io/en/stable/integrations/editors.html#vim-8-native-plugin-management
-nnoremap <F2> :Black<CR>
 let g:black_linelength = 79
 let g:black_skip_string_normalization = 1
-
-" (apt install python3-mypy)
-" Run mypy on the currently open file.
-nnoremap <F3> :!clear;python3 -m mypy %<CR>
-
-" Run the currently open file.
-nnoremap <F5> <Esc>:w<CR>:!clear;python3 %<CR>
-
 let g:doge_doc_standard_python = 'google'
-filetype plugin on
+augroup PythonTools
+    autocmd!
+
+    " https://black.readthedocs.io/en/stable/integrations/editors.html#vim-8-native-plugin-management
+    autocmd FileType python nnoremap <buffer> <F2> :Black<CR>
+
+    " (apt install python3-mypy)
+    " Run mypy on the currently open file.
+    autocmd FileType python nnoremap <buffer> <F3> :w<CR>:!clear;python3 -m mypy %<CR>
+
+    " Run the currently open file.
+    autocmd FileType python nnoremap <buffer> <F5> :w<CR>:!clear;python3 %<CR>
+augroup END
